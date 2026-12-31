@@ -4610,6 +4610,150 @@ section[id^="module-"].v6-reveal.v6-in-view {
   text-decoration: none;
 }
 .v9-footer a:hover { text-decoration: underline; }
+
+/* === V10: MOBILE SEARCH GAP FIX, HERO WORD WRAP FIX, WIDER ALMOST-FULL-WIDTH BLOCKS === */
+
+/* 1. Wider, balanced almost-full-width layout blocks */
+.hero,
+section.sec-s,
+section[id^="module-"],
+.v9-footer,
+#tb-details,
+.v9-topbar-row {
+  max-width: min(94vw, 1380px) !important;
+}
+@media (max-width: 680px) {
+  .hero,
+  section.sec-s,
+  section[id^="module-"],
+  .v9-footer {
+    max-width: calc(100vw - 16px) !important;
+  }
+}
+
+/* 2. CRITICAL FIX: eliminate 320px vertical gap under search bar in mobile drawer */
+#tb-drawer .tb-search-wrap {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: relative !important;
+}
+#tb-drawer .tb-top-grid {
+  flex: 0 0 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+@media (min-width: 901px) {
+  #tb-drawer .tb-search-wrap {
+    flex: 1 1 280px !important;
+    width: auto !important;
+  }
+}
+#course-search.tb-search {
+  width: 100% !important;
+  height: 40px !important;
+  margin: 0 !important;
+  display: block !important;
+}
+
+/* 3. CRITICAL FIX: keep "HEXGUARD" cleanly on ONE line on every phone/tablet/desktop */
+.hero-brand {
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  max-width: 100% !important;
+}
+.v9-hero-title {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.v9-hero-caps {
+  white-space: nowrap !important;
+  font-size: clamp(1.38rem, 6.4vw, 3.15rem) !important;
+  letter-spacing: 0.03em !important;
+  line-height: 1.05 !important;
+}
+@media (max-width: 480px) {
+  .hero-brand {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+  .hero-logo {
+    width: 56px !important;
+    height: 56px !important;
+    flex: 0 0 56px !important;
+  }
+  .v9-hero-caps {
+    font-size: clamp(1.35rem, 7.2vw, 2.0rem) !important;
+    letter-spacing: 0.02em !important;
+  }
+  .v9-hero-by {
+    font-size: 0.72rem !important;
+    letter-spacing: 0.08em !important;
+  }
+}
+@media (max-width: 350px) {
+  .hero-logo {
+    width: 46px !important;
+    height: 46px !important;
+    flex: 0 0 46px !important;
+  }
+  .v9-hero-caps {
+    font-size: 1.25rem !important;
+    letter-spacing: 0.01em !important;
+  }
+}
+
+/* === V10.1: EXACT SEARCH ICON LOCK + iOS SAFE-AREA TOP PADDING === */
+#tb-drawer .tb-search-wrap {
+  display: block !important;
+  position: relative !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  max-height: 40px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: normal !important;
+}
+#tb-drawer .tb-search-wrap .v6-search-ico {
+  position: absolute !important;
+  left: 13px !important;
+  top: 20px !important;
+  transform: translateY(-50%) !important;
+  width: 16px !important;
+  height: 16px !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+}
+#tb-drawer #course-search.tb-search {
+  display: block !important;
+  width: 100% !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  max-height: 40px !important;
+  padding: 0 14px 0 38px !important;
+  margin: 0 !important;
+  line-height: 40px !important;
+}
+@media (min-width: 901px) {
+  #tb-drawer .tb-search-wrap {
+    flex: 1 1 280px !important;
+    width: auto !important;
+  }
+}
+@media (max-width: 900px) {
+  #tb-drawer {
+    padding-top: max(14px, env(safe-area-inset-top)) !important;
+    padding-bottom: max(28px, env(safe-area-inset-bottom)) !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -15023,7 +15167,7 @@ cat ~/cyber_lab/GRADUATED_3_MONTHS.txt</pre>
 <div class="v9-modal-overlay" id="v9-auth-modal" aria-hidden="true">
   <div class="v9-modal-card" role="dialog" aria-modal="true" aria-labelledby="v9-auth-title">
     <div class="v9-mhead">
-      <h3 id="v9-auth-title">Акаунт учня</h3>
+      <h3 id="v9-auth-title">Вхід в акаунт</h3>
       <button type="button" class="v9-mclose" id="v9-auth-close" aria-label="Закрити">&times;</button>
     </div>
     <div id="v9-auth-guest">
@@ -15148,6 +15292,8 @@ cat ~/cyber_lab/GRADUATED_3_MONTHS.txt</pre>
       if (lbl) lbl.textContent = s.nick;
       if (dlbl) dlbl.textContent = 'Профіль: ' + s.nick;
       if (authOpenBtn) authOpenBtn.classList.add('is-logged');
+      var tEl = document.getElementById('v9-auth-title');
+      if (tEl) tEl.textContent = 'Профіль';
       if (guestView) guestView.style.display = 'none';
       if (profileView) profileView.style.display = 'block';
       document.getElementById('v9-profile-name').textContent = s.nick;
@@ -15157,6 +15303,8 @@ cat ~/cyber_lab/GRADUATED_3_MONTHS.txt</pre>
       if (lbl) lbl.textContent = 'Вхід';
       if (dlbl) dlbl.textContent = 'Вхід / Реєстрація';
       if (authOpenBtn) authOpenBtn.classList.remove('is-logged');
+      var tEl = document.getElementById('v9-auth-title');
+      if (tEl) tEl.textContent = (authMode === 'register') ? 'Реєстрація' : 'Вхід в акаунт';
       if (guestView) guestView.style.display = 'block';
       if (profileView) profileView.style.display = 'none';
     }
@@ -15194,12 +15342,15 @@ cat ~/cyber_lab/GRADUATED_3_MONTHS.txt</pre>
       for (var k = 0; k < tabBtns.length; k++) tabBtns[k].classList.remove('active');
       this.classList.add('active');
       authMsg.textContent = '';
+      var titleEl = document.getElementById('v9-auth-title');
       if (authMode === 'register') {
+        if (titleEl) titleEl.textContent = 'Реєстрація';
         nickField.style.display = 'flex';
         nickInput.required = true;
         emailLbl.textContent = 'Email';
         submitBtn.textContent = 'Створити акаунт';
       } else {
+        if (titleEl) titleEl.textContent = 'Вхід в акаунт';
         nickField.style.display = 'none';
         nickInput.required = false;
         emailLbl.textContent = 'Email або нікнейм';
